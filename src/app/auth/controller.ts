@@ -5,6 +5,7 @@ import { error } from "node:console";
 import { usersTable } from "../../db/schema";
 import { db } from "../../db";
 import { eq } from "drizzle-orm";
+import { createUserToken } from "./utils/token";
 
 class AuthenticationController {
 	public async handleSignup(req: Request, res: Response) {
@@ -80,7 +81,8 @@ class AuthenticationController {
 				.status(400)
 				.json({ message: `email or password is incorrect` });
 
-		return res.json({ message: "Signin Success", data: { token: 1 } });
+		const token = createUserToken({ id: userSelect.id });
+		return res.json({ message: "Signin Success", data: { token } });
 	}
 }
 
